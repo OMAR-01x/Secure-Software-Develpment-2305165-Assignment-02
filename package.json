@@ -1,0 +1,28 @@
+{
+  "name": "jwt-auth-lab",
+  "version": "1.0.0",
+  "description": "Lab: vulnerable vs secure JWT authentication with SQLite",
+  "main": "vuln-server.js",
+  "scripts": {
+    "init-db": "node init-db.js",
+    "start-vuln": "node vuln-server.js",
+    "start-secure": "node secure-server.js",
+    "start": "node secure-server.js",
+    "dev": "nodemon secure-server.js"
+  },
+  "author": "omarabdelaal-2305165",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.0.0",
+    "express": "^4.21.1",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^6.0.0",
+    "jsonwebtoken": "^9.0.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

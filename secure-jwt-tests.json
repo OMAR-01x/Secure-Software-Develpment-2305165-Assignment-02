@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "JWT Security Tests",
+    "description": "Postman collection for testing JWT vulnerabilities and protections"
+  },
+  "item": [
+    {
+      "name": "1. Vulnerable Server - Weak Secret Attack",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{forged_token}}"
+          }
+        ],
+        "url": "http://localhost:3000/profile"
+      }
+    },
+    {
+      "name": "2. Vulnerable Server - Algorithm None Attack", 
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization", 
+            "value": "Bearer {{none_token}}"
+          }
+        ],
+        "url": "http://localhost:3000/profile"
+      }
+    },
+    {
+      "name": "3. Secure Server - Valid Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"SecurePass123!\"\n}"
+        },
+        "url": "http://localhost:3000/login"
+      }
+    },
+    {
+      "name": "4. Secure Server - Attack Attempts Should Fail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{forged_token}}"
+          }
+        ],
+        "url": "http://localhost:3000/profile"
+      }
+    }
+  ]
+}
